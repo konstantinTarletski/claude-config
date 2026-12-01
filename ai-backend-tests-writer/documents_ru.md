@@ -31,7 +31,7 @@ merge уходит в `main` вместе с ним:
 |---|---|
 | `tests/backend-testing.md` | главный файл — `backend-test-flow_ru.md → 3. Главный файл и отчёт по нарушениям → 3.2` |
 | `tests/backend-testing-plan-<ГГГГ-ММ-ДД>.md` | план работ, действует один; выполненные — `…-success.md`, заменённые — `…-invalid.md` — `backend-test-flow_ru.md → 4. План и работа → 4.3` |
-| `tests/backend-testing-violations-<ГГГГ-ММ-ДД>.md` | отчёт по нарушениям — `backend-test-flow_ru.md → 3. Главный файл и отчёт по нарушениям → 3.1` |
+| `tests/backend-testing-violations-<ГГГГ-ММ-ДД>.md` | отчёт по нарушениям, действует один; заменённые — `…-invalid.md` — `backend-test-flow_ru.md → 3. Главный файл и отчёт по нарушениям → 3.1` |
 | `tests/frontend-testing.md`, `tests/e2e-testing.md` | план тестов фронтенда и e2e |
 | `project-issues.md` | проблемы этой части; строка `Tests:` — тест, который её закрепляет; тесты на удаление |
 

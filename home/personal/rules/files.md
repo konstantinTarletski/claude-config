@@ -11,6 +11,8 @@
   |---|---|
   | обо мне и окружении: кто я, настройки, разрешения, система, инструменты, доступы, папки | профиль `USER` (`~/.claude/user.md`, не в git) |
   | фирмы, люди, проекты, интеграции | `FIRM`, `PPL`, `PRJ`, `INTG` — `~/.claude/private/`, по шаблонам `personal/templates/` |
+  | инструмент фирмы, с которым учусь работать: как работать, мои настройки | `~/.claude/private/firms/<фирма>/<инструмент>.md`, шаблон `personal/templates/tool.md`; подключаю сам |
+  | проект: настройки скиллов (часы `/timelog`) | `~/.claude/private/projects/<проект>/<скилл>.md`, шаблон `personal/templates/<скилл>.md`; не `@` |
   | общение, задача, безопасность, что куда, внешние системы | `personal/rules/` — `COMM`, `WORK`, `SAFE`, `FILES`, `INTEG` |
   | технология: установка, как писать, грабли | `personal/tech/<тех>.md` — `SETUP`, `RULE`, `TRAP` |
   | общее для любого кода + журнал замечаний ревью | `personal/tech/code.md` — `CODE.RULE`, `CODE.LOG` |

@@ -19,7 +19,7 @@ cd /mnt/c/code/claude-config
 
 Свой профиль, настройки (`<имя>_<фирма>.settings.json`), фирмы, люди, проекты и интеграции — перенести со старой машины (они вне репозитория) или создать по шаблонам:
 `home/personal/templates/user.md` → `~/.claude/private/users/<имя>_<фирма>.md`, `templates/firm.md` →
-`~/.claude/private/firms/<фирма>.md` (файл на фирму, клиент — тоже), `templates/people.md`, `projects.md`,
+`~/.claude/private/firms/<фирма>/<фирма>.md` (папка на фирму, клиент — тоже), `templates/people.md`, `projects.md`,
 `integrations.md` → `~/.claude/private/` (версии — проверить командами, `RULES.USER.1`), потом `./install.sh`. Повторный запуск безопасен. Существующий файл, совпадающий с копией, заменяется симлинком;
 отличающийся — сохраняется как `<файл>.bak-<дата>`.
 

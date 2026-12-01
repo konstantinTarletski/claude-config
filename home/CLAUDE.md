@@ -29,7 +29,9 @@
   инструменты, доступы, папки. Правила такие факты не повторяют — ссылаются на номер. Новый факт → сразу туда.
   Только проверенное: командой, которая показывает именно это, или «со слов пользователя»; не знаешь — не писать.
 - **RULES.USER.2** Фирмы, люди, проекты, интеграции → файлы `FIRM`, `PPL`, `PRJ`, `INTG` в `~/.claude/private/` по
-  шаблонам `personal/templates/`, подключены из профиля; как вести — в шапке каждого файла.
+  шаблонам `personal/templates/`, подключены из профиля; как вести — в шапке каждого файла. Фирма — папка
+  `firms/<фирма>/`: всё про неё в одном месте. Проект — строка `PRJ` + папка `projects/<проект>/`: настройки
+  скиллов, не в репозитории.
 - **RULES.EDIT.1** Правила (`CLAUDE.md`, `rules/`, `RULE` и `SETUP` в `tech/`, правила проекта) → только после «меняй»:
   сначала обсуждаем, я предлагаю текст и номер. Сразу, без «меняй» → документы задач, грабли, замечания ревью,
   калибровка оценок, память.
@@ -41,11 +43,11 @@
 
 Дерево с размерами — `~/.claude/claude-config/docs/structure.md`.
 
-- **Профиль** `USER` — `~/.claude/user.md`; **фирмы** `FIRM`, **люди** `PPL`, **проекты** `PRJ`, **интеграции**
-  `INTG` — `~/.claude/private/` (не в git, шаблоны — `personal/templates/`).
+- **Профиль** `USER` — `~/.claude/user.md`; **фирмы** `FIRM` (`firms/<фирма>/<фирма>.md`), **люди** `PPL`,
+  **проекты** `PRJ`, **интеграции** `INTG` — `~/.claude/private/` (не в git, шаблоны — `personal/templates/`).
 - **`personal/rules/`:** `COMM` общение · `WORK` задача · `SAFE` безопасность · `FILES` что куда · `INTEG` внешние
   системы.
-- **`personal/tech/`:** `CODE` · `JAVA` · `GRADL` (gradle.md) · `API` · `NODE` · `NG` · `GIT` · `WSL` · `TLS` · `SQL`.
+- **`personal/tech/`:** `CODE` · `JAVA` · `GRADL` (gradle.md) · `API` · `NODE` · `NG` · `GIT` · `WSL` · `SQL`.
 - **Утилиты `personal/tools/`** (не грузятся): `jira.py` тикет текстом · `wiki.py` страница с пометками изменений ·
   `bb-pr.py` PR Bitbucket · `test-count.sh` тесты в отчётах · `with-token.sh` команда с токеном из `~/.bashrc` ·
   `session-time.py` часы по сессии (`/estimate`) · `flyway-checksum.py` сумма миграции · `jira-worklog.py` часы в Jira
@@ -82,7 +84,5 @@
 @~/.claude/personal/tech/git.md
 
 @~/.claude/personal/tech/wsl.md
-
-@~/.claude/personal/tech/tls.md
 
 @~/.claude/personal/tech/sql.md

@@ -6,9 +6,9 @@
 следующим номером. Фирмы, люди, проекты и интеграции — не сюда, а в `FIRM`, `PPL`, `PRJ`, `INTG` (`RULES.USER.2`).
 Версии и окружение — проверять командами или «со слов пользователя» (`RULES.USER.1`); чего нет — не писать.
 
-@~/.claude/private/firms/<своя фирма>.md
+@~/.claude/private/firms/<своя фирма>/<своя фирма>.md
 
-@~/.claude/private/firms/<клиент>.md
+@~/.claude/private/firms/<клиент>/<клиент>.md
 
 @~/.claude/private/people.md
 

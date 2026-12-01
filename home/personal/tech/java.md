@@ -23,16 +23,6 @@
 - **JAVA.RULE.4** [MapStruct] Копирование полей → методом маппинга (`Target toX(A a, B b)` + `@Mapping` для разных
   имён), не руками; руками — только то, чего MapStruct не выражает (`null`, выбор ветки), коротко. Потом — проверить в
   `*MapperImpl`, откуда какое поле.
-- **JAVA.TRAP.1** [Jackson 3] Поля родителя (`id`, `version`) у наследника молча `null` (модели openapi-generator с
-  `allOf` → `extends`) → Jackson 3 иначе читает аннотации на полях родителя → такие модели читать Jackson 2
-  `ObjectMapper`'ом.
-- **JAVA.TRAP.4** [JUnit 5 parallel, Logback] Тест логов через `ListAppender` на общем логгере «иногда» падает в полном
-  прогоне → классы идут параллельно, в логгер пишут другие → фильтровать события по текущему потоку. Перехват пустой →
-  [Spring Boot] параллельный тест со Spring-контекстом делает `LoggerContext.reset()` и снимает appender'ы → такой тест
-  с `@Isolated`.
-- **JAVA.TRAP.6** [MapStruct] `@Mapping(target = "x.y")` → у `x` остальные поля пустые, при пустых источниках `{}`
-  вместо `null` → вложенные `@Mapping` отключают автомаппинг `x` → для `x` свой метод маппинга, `null` — `default`-
-  обёрткой.
 - **JAVA.TRAP.7** [Testcontainers 1.20.3, Docker Engine 29] Локально все интеграционные тесты: «Could not find a valid
   Docker environment», выше в логе «client version 1.32 is too old», а в CI зелёные → docker-java внутри
   Testcontainers 1.x говорит по API 1.32, Docker 29 принимает от 1.41 → без правки проекта:

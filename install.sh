@@ -230,14 +230,14 @@ if [[ -n "$prof" ]]; then
   fi
 fi
 
-# Файл фирмы (RULES.USER.2): профиль подключает его строкой @~/.claude/private/firms/<фирма>.md — есть ли он.
+# Файл фирмы (RULES.USER.2): профиль подключает его строкой @~/.claude/private/firms/<фирма>/<фирма>.md — есть ли он.
 echo "== фирма"
 PROFILE_FILE="$USER_LINK"
 [[ -n "$(stub_profile)" ]] && PROFILE_FILE="$USERS_DIR/$(stub_profile).md"
 if [[ -f "$PROFILE_FILE" ]]; then
   firm_refs="$(grep -o '^@~/\.claude/private/firms/[^ ]*\.md' "$PROFILE_FILE" || true)"
   if [[ -z "$firm_refs" ]]; then
-    echo "! в профиле нет строки @~/.claude/private/firms/<фирма>.md — создай файл фирмы по"
+    echo "! в профиле нет строки @~/.claude/private/firms/<фирма>/<фирма>.md — создай файл фирмы по"
     echo "  $CONFIG_DIR/home/personal/templates/firm.md и подключи его в профиле"
   fi
   for ref in $firm_refs; do

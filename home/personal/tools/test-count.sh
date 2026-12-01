@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Сколько тестов в JUnit XML-отчётах и насколько они свежие (GRADL.TRAP.3).
+# Сколько тестов в JUnit XML-отчётах и насколько они свежие (Gradle не чистит старые отчёты).
 #
 #   test-count.sh [папка ...]      по умолчанию: build/test-results/*  (Gradle); для Maven — target/surefire-reports
 #

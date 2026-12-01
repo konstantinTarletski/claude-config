@@ -6,11 +6,7 @@ Java и установка — `tech/java.md`; WSL и окончания стр�
   CRLF (`GIT.TRAP.1`) → `gradlew text eol=lf` в `.git/info/attributes` + `cmd.exe /c "del gradlew && git checkout --
   gradlew"` (просто `checkout` не перепишет). То же для `mvnw`, `*.sh`.
   Запасной вариант (JDK или доступы только в Windows) → `cmd.exe /c "set JAVA_HOME=C:\Users\<user>\.jdks\<jdk>&&
-  gradlew.bat …"` — без пробела перед `&&`.
-- **GRADL.TRAP.3** Сборка упала, а в `build/test-results/**/TEST-*.xml` «всё зелёное» → Gradle не чистит старые отчёты
-  → смотреть код выхода и время XML; цифры — только из свежих (`tools/test-count.sh`).
-- **GRADL.TRAP.6** [Lombok] После смены ветки `compileJava` — «100 errors» (`cannot find symbol log`) → сломалась
-  инкрементальная компиляция, код в порядке → `compileJava --rerun-tasks`.
+  gradlew.bat …"` — без пробела перед `&&`. (×1, 28.10.2026)
 - **GRADL.TRAP.7** [Gradle 8.11, WSL 3.0] Сборка в WSL: `Input/output error` из `DefaultFileLockManager`, потом модуль
   «не видит» соседний (`package … does not exist`) → проект на `/mnt/c`, жив Windows-демон (IntelliJ, `gradlew.bat`) и
   держит замки в `<repo>/.gradle/` → `cmd.exe /c "set JAVA_HOME=<Windows-JDK>&& gradlew.bat --stop"`; демоны другой Java
