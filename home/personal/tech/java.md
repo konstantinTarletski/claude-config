@@ -1,6 +1,7 @@
-# JAVA — Java и библиотеки (Spring, Jackson, MapStruct, JUnit)
+# JAVA — Java и библиотеки (Jackson, MapStruct, ModelMapper, Drools, JUnit, Testcontainers)
 
-Сборка — `tech/gradle.md`; OpenAPI — `tech/api.md`.
+Сборка — `tech/gradle.md`; OpenAPI — `tech/api.md`; Spring (Boot, Data JPA, Hibernate, OpenFeign, springdoc) —
+`tech/spring.md`, туда же перенесены `JAVA.TRAP.8`, `11`, `12`, `14`, `15` (→ `SPR.TRAP.1–5`).
 
 - **JAVA.SETUP.1** Версия Java → из проекта: `sourceCompatibility` / `toolchain`, `pom.xml`, образ в `Dockerfile`; версия
   Gradle-wrapper (старый Gradle на новой Java не стартует).
@@ -33,3 +34,33 @@
 - **JAVA.TRAP.6** [MapStruct] `@Mapping(target = "x.y")` → у `x` остальные поля пустые, при пустых источниках `{}`
   вместо `null` → вложенные `@Mapping` отключают автомаппинг `x` → для `x` свой метод маппинга, `null` — `default`-
   обёрткой.
+- **JAVA.TRAP.7** [Testcontainers 1.20, Docker Engine 29, Windows] IT падают «Could not find a valid Docker
+  environment», хотя `docker info` работает; в логе `NpipeSocketClientProviderStrategy … BadRequestException (Status
+  400)` с пустым JSON → docker-java шлёт старую версию API, ниже `MinAPIVersion` движка (`docker version`) → запуск
+  с `-Dapi.version=1.44` (Maven передаёт в failsafe), проект не менять; насовсем — Testcontainers новее (решает
+  команда). (×1, 20.11.2026)
+- **JAVA.TRAP.9** [JDK 25, Maven] Компиляция — сотни `cannot find symbol` на `log`, геттерах, билдерах, код верный →
+  javac новых JDK не запускает annotation processors с classpath (Lombok не работает) → в `maven-compiler-plugin`
+  `annotationProcessorPaths` с Lombok (или `<proc>full</proc>`). (×1, 23.11.2026)
+  [JDK 21] тот же симптом — каскад от других ошибок (нет пакета, неоднозначный импорт): javac не дошёл до Lombok →
+  чинить первые ошибки не про `symbol`, процессоры не трогать.
+- **JAVA.TRAP.10** [Drools 7.73, JDK 21; нет: JDK 11] `KieBuilder.buildAll()` падает `ClassNotFoundException:
+  java.lang.Compiler` из `org.mvel2…AbstractParser` → `mvel2` 2.4.x (в Drools 7, и в 7.74.1 — 2.4.15) обращается к
+  классу, удалённому в JDK 21 → `org.mvel:mvel2` 2.5.2.Final в `dependencyManagement`, Drools 8 не нужен; проверка —
+  собрать все DRL и сравнить срабатывание правил с эталоном до перехода. (×1, 24.11.2026)
+- **JAVA.TRAP.13** [ModelMapper 3.2; нет: Orika 1.5] После замены Orika на ModelMapper `map(entity, SameClass.class)`
+  («скопировать и поменять поле») молча возвращает тот же объект, а не копию; тесты зелёные → для одинаковых или
+  совместимых типов ModelMapper без `TypeMap` отдаёт исходный экземпляр → `createTypeMap(X.class, X.class)` для
+  каждого такого класса (тогда создаётся новый объект); не `setDeepCopyEnabled` — глубокое копирование ломает поля без
+  сеттеров. До сдачи — `grep` вызовов `map(` с тем же классом и снимок вывода маппера до/после. (×1, 27.11.2026)
+- **JAVA.TRAP.16** [Testcontainers 1.21, Spock 2.4, Spring Boot 3.5] IT с базой падают `Communications link failure`
+  (`Could not open JPA EntityManager`) только в CI или только при другом порядке классов, по одному — зелёные → общие
+  `static` контейнеры базового класса останавливаются в `cleanupSpec`, следующий класс поднимает их на новом порту, а
+  закешированный Spring-контекст держит старый URL → контейнеры не останавливать (`start()` у запущенного ничего не
+  делает, в конце убирает Ryuk); проверка — `-Dfailsafe.runOrder=reversealphabetical` и `alphabetical`. (×1,
+  02.12.2026)
+- **JAVA.TRAP.17** [Thymeleaf 3.1.5, OGNL 3.4; нет: Thymeleaf 3.1.7] CVE-отчёт просит `ognl` ≥ 3.4.x; подняли — сборка,
+  старт и тесты зелёные, а первый рендер шаблона падает `NoSuchMethodError: ognl.OgnlContext.<init>` (это `Error`, мимо
+  `catch (Exception)`) → Thymeleaf до 3.1.5 собран под OGNL 3.3, в 3.4 другие сигнатуры → поднимать вместе с
+  Thymeleaf ≥ 3.1.6 (`thymeleaf` и `thymeleaf-spring6` в `dependencyManagement`), `ognl` — версия из его pom; проверка
+  — тест рендера через `TemplateEngine` с выражениями из реальных шаблонов. (×1, 16.12.2026)

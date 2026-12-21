@@ -1,5 +1,8 @@
 # GIT — git
 
+- **GIT.RULE.1** Читаю соседний репозиторий (образец, конфиги, чужая ветка) → сначала `git fetch`, читать
+  `origin/<ветка>` (`git show origin/master:<файл>`, `git grep <что> origin/master`), не рабочую копию: она может
+  отставать, а `git status -sb` сравнивает с тем же неосвежённым `origin/*` и отставания не покажет.
 - **GIT.TRAP.1** В WSL `git status` — сотни `M`, `diff --stat` с равными «+» и «−», `diff --ignore-cr-at-eol` пуст →
   выкачан Windows-git'ом с `core.autocrlf=true` (его системный конфиг WSL-git не видит) → статус, дифф, коммит —
   Windows-git'ом (`cmd.exe /c "git status --short"`) или IDE; из WSL `git add -A` не делать. Новые файлы с LF — можно.
