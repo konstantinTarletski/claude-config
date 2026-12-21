@@ -47,8 +47,8 @@
   `personal/templates/`).
 - **`personal/rules/`:** `COMM` общение · `WORK` задача · `SAFE` безопасность · `FILES` что куда · `INTEG` внешние
   системы.
-- **`personal/tech/`:** `CODE` · `JAVA` · `GRADL` (gradle.md) · `API` · `NODE` · `NG` · `GIT` · `WSL` · `TLS` · `SQL`.
-- **Утилиты `personal/tools/`** (не грузятся): `jira.py` тикет текстом · `wiki.py` страница с пометками изменений ·
+- **`personal/tech/`:** `CODE` · `JAVA` · `SPR` (spring.md) · `GRADL` (gradle.md) · `API` · `NODE` · `NG` · `GIT` · `WSL` · `WIN` · `TLS` · `SQL`.
+- **Утилиты `personal/tools/`** (не грузятся; `*.py` — нужен Python, на Windows `WIN.SETUP.1`): `jira.py` тикет текстом · `wiki.py` страница с пометками изменений ·
   `bb-pr.py` PR Bitbucket · `test-count.sh` тесты в отчётах · `with-token.sh` команда с токеном из `~/.bashrc` ·
   `session-time.py` часы по сессии (`/estimate`) · `flyway-checksum.py` сумма миграции · `jira-worklog.py` часы в Jira
   (`/timelog-askend`).
@@ -73,6 +73,8 @@
 
 @~/.claude/personal/tech/java.md
 
+@~/.claude/personal/tech/spring.md
+
 @~/.claude/personal/tech/gradle.md
 
 @~/.claude/personal/tech/api.md
@@ -84,6 +86,8 @@
 @~/.claude/personal/tech/git.md
 
 @~/.claude/personal/tech/wsl.md
+
+@~/.claude/personal/tech/win.md
 
 @~/.claude/personal/tech/tls.md
 
